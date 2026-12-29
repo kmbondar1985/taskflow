@@ -39,6 +39,9 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<TaskFlow.Api.Services.ICurrentUserService, TaskFlow.Api.Services.CurrentUserService>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

@@ -1,6 +1,25 @@
-@TaskFlow.Api_HostAddress = http://localhost:5153
+@host = http://localhost:5153
 
-GET {{TaskFlow.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
 
-###
+{
+  "username": "ivanov",
+  "password": "Pass123!"
+}
+
+### Создание приватного пространства для разработки
+POST {{host}}/api/spaces
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Платформа TaskFlow",
+  "description": "Основное пространство разработки MVP",
+  "isPrivate": true
+}
+
+### Список доступных пространств
+GET {{host}}/api/spaces
+Authorization: Bearer {{login.response.body.$.accessToken}}
